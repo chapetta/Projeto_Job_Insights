@@ -1,28 +1,41 @@
-<h1> Boas-vindas ao repositório do Job Insights! </h1>
- 
- <h4>Sobre o projeto:</h4>
- <p>
- Neste projeto tive que implementar análises a partir de um conjunto de dados sobre empregos. As implementações foram incorporadas a um aplicativo Web desenvolvido com Flask (um framework web muito popular na comunidade Python). Também escrevi alguns testes implementação de uma análise de dados.<br>
-Os dados foram extraídos do site Glassdoor e obtidos através do Kaggle, uma plataforma disponiblizando conjuntos de dados para cientistas de dados.<br><br>
+# Job Insights · Análise de vagas com Python
 
-🚵 Habilidades a serem trabalhadas:<br><br>
+Como filtrar vagas por tipo de contrato e identificar os setores presentes em um arquivo CSV? Neste projeto da Trybe, trabalhei com leitura de dados, filtros e validação de faixas salariais. O projeto integra as funções a uma aplicação em Flask e inclui testes em Pytest.
 
-Utilizar o terminal interativo do Python.<br>
-Utilizar estruturas condicionais e de repetição.<br>
-Utilizar funções built-in do Python.<br>
-Utilizar tratamento de exceções.<br>
-Realizar a manipulação de arquivos.<br>
-Escrever funções.<br>
-Escrever testes com Pytest.<br>
-Escrever seus próprios módulos e importá-los em outros códigos.<br>
+A [base de estudo](data/jobs.csv) reúne anúncios do Glassdoor obtidos pelo Kaggle. O objetivo é praticar a análise de registros históricos. Os salários da amostra não representam o mercado brasileiro atual.
 
+## Por onde começar
 
- </p>
- 
- <h3> Requisitos do Projeto: </h3>
- 
- <p> 
- <h4> 1. Implemente a função read<br><br></h4>
+| Etapa | O que conferir | Código |
+|---|---|---|
+| Leitura | Como transformar o CSV em registros e selecionar um tipo de contrato | [jobs.py](src/insights/jobs.py) |
+| Setores | Como lidar com campos vazios ao listar setores únicos | [industries.py](src/insights/industries.py) |
+| Salários | Como verificar a presença dos limites e comparar valores | [salaries.py](src/insights/salaries.py) |
+| Testes | Como conferir ordenação, contagem e conversão de campos | [tests](tests) |
+
+### Exemplo em Python
+
+Abra um terminal Python 3 na raiz do projeto. Para esse exemplo basta a biblioteca padrão. O código abaixo identifica os tipos de contrato preenchidos e conta os registros do primeiro em ordem alfabética.
+
+```python
+from src.insights.jobs import read, get_unique_job_types, filter_by_job_type
+
+path = "data/jobs.csv"
+jobs = read(path)
+types = sorted(t for t in get_unique_job_types(path) if t and t.strip())
+if types:
+    selected = filter_by_job_type(jobs, types[0])
+    print(types[0], len(selected), len(jobs))
+```
+
+A contagem é de registros no arquivo. Uma análise de vagas únicas precisaria antes definir uma chave de identificação e uma regra para republicações.
+
+[Meu perfil de Dados e BI](https://github.com/chapetta) · [Exercícios em SQL](https://github.com/chapetta/Projeto-All-For-One)
+
+<details>
+<summary>Requisitos do projeto original da Trybe</summary>
+
+<h4> 1. Implemente a função read<br><br></h4>
 
 Para começarmos a processar os dados, devemos antes carregá-los em nossa aplicação. Esta função será responsável por abrir o arquivo CSV e retornar os dados no formato de uma lista de dicionários.<br><br>
 
@@ -146,4 +159,4 @@ A ordenação para min_salary deve ser crescente, mas para max_salary ou date_po
 Os empregos que não apresentarem um valor válido no campo escolhido para ordenação devem aparecer no final da lista.
 <br><br>
 
- 
+</details>
